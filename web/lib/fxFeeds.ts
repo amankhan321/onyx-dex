@@ -8,7 +8,7 @@
  *
  * WHY THREE, AND WHY NOT TWO SPELLINGS OF ONE:
  * frankfurter.dev and frankfurter.app are the same service, so listing both is
- * not redundancy — when Frankfurter is down, both are down. exchangerate.host
+ * not redundancy — when Frankfurter is down, both are down. The third entry
  * is a genuinely separate operator, so a single provider outage cannot take the
  * feed to zero. The keeper going quiet is how the oracle went stale and halted
  * trading, so the third source is the difference between a slow day and a halt.
@@ -48,9 +48,11 @@ export const EUR_USD_SOURCES: FxSource[] = [
     extract: (j) => num((j as { rates?: Record<string, unknown> })?.rates?.USD),
   },
   {
-    name: "exchangerate.host",
-    // Independent operator, also republishing ECB rates. The actual redundancy.
-    url: "https://api.exchangerate.host/latest?base=EUR&symbols=USD",
+    name: "allratestoday",
+    // Independent operator, also republishing ECB rates, in the exchangerate.host
+    // response shape. The actual redundancy. (api.exchangerate.host itself now
+    // requires an access key.)
+    url: "https://allratestoday.com/api/compat/exchangerate-host/latest?base=EUR&symbols=USD",
     extract: (j) => num((j as { rates?: Record<string, unknown> })?.rates?.USD),
   },
 ];
@@ -68,8 +70,8 @@ export const TAPE_SOURCES: FxSource[] = [
     extract: (j) => num((j as { rates?: Record<string, unknown> })?.rates?.EUR),
   },
   {
-    name: "exchangerate.host",
-    url: "https://api.exchangerate.host/latest?base=USD&symbols=EUR,GBP,JPY",
+    name: "allratestoday",
+    url: "https://allratestoday.com/api/compat/exchangerate-host/latest?base=USD&symbols=EUR,GBP,JPY",
     extract: (j) => num((j as { rates?: Record<string, unknown> })?.rates?.EUR),
   },
 ];
