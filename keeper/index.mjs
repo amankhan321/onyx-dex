@@ -86,13 +86,14 @@ let lastFx = { value: 1.08, at: 0 };
  * here had no fallback at all, and that host now fails from most clients. Note
  * the paths differ — frankfurter.dev REQUIRES /v1, frankfurter.app rejects it,
  * so each host carries its own full URL rather than sharing a path. Two
- * spellings of Frankfurter is not redundancy, so exchangerate.host (a separate
- * operator) is the genuine third source.
+ * spellings of Frankfurter is not redundancy, so a separate operator is the
+ * genuine third source. (api.exchangerate.host used to fill that slot; it now
+ * requires an access key and answers 401/301 to keyless requests.)
  */
 const FX_SOURCES = [
   "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD",
   "https://api.frankfurter.app/latest?base=EUR&symbols=USD",
-  "https://api.exchangerate.host/latest?base=EUR&symbols=USD",
+  "https://allratestoday.com/api/compat/exchangerate-host/latest?base=EUR&symbols=USD",
 ];
 
 async function eurUsd() {
